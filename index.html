@@ -141,6 +141,15 @@
   .tq-clips video { display: block; width: 100%; aspect-ratio: 4/3; object-fit: contain; background: #17181C; }
   .tq-clips figcaption { padding: 14px 16px; font-size: 14px; line-height: 1.5; color: #3A3A3D; }
   .tq-clips b { display: block; font-size: 17px; color: var(--ink); }
+  .tq-logo-aws { height: 32px; width: auto; }
+  .tq-logo-nv { height: 24px; width: auto; }
+  .tq-backers { column-gap: 26px !important; }
+  .tq-backed-end { border-top: 1px solid var(--line); padding: 36px 20px; }
+  .tq-backed-end .tq-backers { justify-content: center; margin: 0; }
+  .tq-erp { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px,1fr)); gap: 20px; }
+  .tq-erp article { border: 1px solid var(--line); background: #fff; padding: 26px; }
+  .tq-erp h3 { margin: 0 0 10px; font-size: 20px; }
+  .tq-erp p { margin: 0; font-size: 15px; line-height: 1.55; color: #3A3A3D; }
   .tq-demo-video { margin-top: clamp(48px,6vw,72px); }
   .tq-demo-video h3 { margin: 0 0 8px; font-size: clamp(24px,3vw,32px); font-weight: 500; letter-spacing: -0.02em; }
   .tq-demo-video p { margin: 0 0 24px; color: #3A3A3D; line-height: 1.55; }
@@ -173,7 +182,7 @@
 
   <section id="top" class="tq-hero">
     <div class="tq-hero-copy">
-      <div class="tq-backers"><small>Supported by</small><div class="tq-pill"><span style="background:#76B900"></span>NVIDIA Inception</div><div class="tq-pill"><span></span>AWS</div></div>
+      <div class="tq-backers"><small>Supported by</small><img class="tq-logo-aws" src="assets/aws.svg" alt="Amazon Web Services" width="54" height="32" /><img class="tq-logo-nv" src="assets/nvidia.svg" alt="NVIDIA" width="136" height="26" /></div>
       <h1>{{ heroHeadline }}</h1>
       <p class="tq-sub">Your drawings, plans and cameras already hold the answers.<strong>Taqtona puts them to work.</strong></p>
       <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
@@ -315,6 +324,11 @@
     </div>
   </section>
 
+  <section id="ai-erp" style="max-width: 1240px; margin: 0 auto; padding: clamp(72px,9vw,120px) clamp(20px,4vw,44px) 0;">
+    <h2 style="margin: 0 0 32px; font-size: clamp(30px,4.2vw,46px); line-height: 1.08; letter-spacing: -0.025em; font-weight: 600;">AI inside your ERP</h2>
+    <div class="tq-erp"><article><h3>Generative dashboards</h3><p>Describe the view you need and the dashboard is built from your live ERP data.</p></article><article><h3>Reports, written for you</h3><p>Production, inspection and order reports drawn up from the records your team already keeps.</p></article><article><h3>One record underneath</h3><p>Customer POs, drawings, raw materials, routings and work orders in one place, so the AI reads the same facts you do.</p></article></div>
+  </section>
+
   <section id="compare" class="tq-compare"><h2>The same work, two ways</h2><div class="tq-row tq-row-head"><span></span><span>Today</span><span>With Taqtona</span></div><div class="tq-row"><span>Inspection report</span><span>Dimensions captured by hand, one at a time.</span><span>Ballooned and reported straight from the drawing.</span></div><div class="tq-row"><span>A plan changes</span><span>Someone reworks the spreadsheet.</span><span>os reschedules and chases the exceptions.</span></div><div class="tq-row"><span>Attendance </span><span>Punch cards and registers.</span><span>Logged from the cameras you already have.</span></div></section>
 
   <section id="manufacturers" style="max-width: 1240px; margin: 0 auto; padding: clamp(80px, 10vw, 140px) clamp(20px, 4vw, 44px) 0;">
@@ -409,6 +423,8 @@
       </div>
     </div>
   </section>
+
+  <section class="tq-backed-end"><div class="tq-backers"><small>Supported by</small><img class="tq-logo-aws" src="assets/aws.svg" alt="Amazon Web Services" width="54" height="32" /><img class="tq-logo-nv" src="assets/nvidia.svg" alt="NVIDIA" width="136" height="26" /></div></section>
 
   <footer style="border-top: 1px solid #ECECEC;">
     <div class="tq-footer-inner" style="max-width: 1240px; margin: 0 auto; padding: 36px clamp(20px, 4vw, 44px); display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;">
