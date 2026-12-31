@@ -3,414 +3,129 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Taqtona — AI for manufacturing</title>
+<title>Taqtona: AI for manufacturing, the ERP for machine shops</title>
+<meta name="description" content="Taqtona is an ERP for machine shops and component manufacturers. It tracks every order from PO to invoice, answers questions with an AI assistant, counts what happens on your floor using the CCTV you already have, and turns drawings into inspection reports.">
+<meta property="og:title" content="Taqtona: AI for manufacturing, the ERP for machine shops">
+<meta property="og:description" content="Taqtona is an ERP for machine shops and component manufacturers. It tracks every order from PO to invoice, answers questions with an AI assistant, counts what happens on your floor using the CCTV you already have, and turns drawings into inspection reports.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<script src="./support.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..700&display=swap">
+<link rel="stylesheet" href="/site.css">
 </head>
 <body>
-<x-dc>
-<helmet>
-<title>Taqtona — AI for manufacturing</title>
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
-<style>
-  body { margin: 0; background: #FFFFFF; color: #0D0D0F; -webkit-font-smoothing: antialiased; }
-  * { box-sizing: border-box; }
-  a { color: #0D0D0F; text-decoration: none; }
-  a:hover { color: #FF4D00; }
-  @keyframes tq-pulse {
-    0% { box-shadow: 0 0 0 0 rgba(255,77,0,0.55); }
-    70% { box-shadow: 0 0 0 12px rgba(255,77,0,0); }
-    100% { box-shadow: 0 0 0 0 rgba(255,77,0,0); }
-  }
-  @keyframes tq-blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
-  @keyframes tq-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-  .tq-marquee-track { animation: tq-marquee 32s linear infinite; }
-  @media (max-width: 860px) { .tq-marquee-track { animation-duration: 26.7s; } }
-  .tq-header { position: sticky; top: 0; z-index: 50; background: #FFFFFF; border-bottom: 1px solid #ECECEC; }
-  .tq-header-inner { max-width: 1240px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 44px); min-height: 74px; display: flex; align-items: center; justify-content: space-between; gap: 16px; position: relative; }
-  .tq-logo { display: flex; align-items: center; padding: 14px 0; flex-shrink: 0; }
-  .tq-logo img { height: 34px; width: auto; display: block; }
-  .tq-nav { display: flex; align-items: center; gap: clamp(16px, 3vw, 34px); font-size: 14.5px; }
-  .tq-nav a { color: #3A3A3D; }
-  .tq-demo { display: inline-flex; align-items: center; justify-content: center; height: 40px; padding: 0 20px; background: #FF4D00; color: #FFFFFF !important; font-size: 14px; font-weight: 500; }
-  .tq-demo:hover { background: #0D0D0F; color: #FFFFFF !important; }
-  .tq-btn { display: inline-flex; align-items: center; justify-content: center; height: 52px; padding: 0 28px; font-size: 15px; font-weight: 500; }
-  .tq-btn-primary { background: #FF4D00; color: #FFFFFF !important; }
-  .tq-btn-primary:hover { background: #0D0D0F; color: #FFFFFF !important; }
-  .tq-btn-ghost { border: 1px solid #C6C6C8; color: #0D0D0F; }
-  .tq-btn-ghost:hover { border-color: #0D0D0F; color: #0D0D0F; }
-  .tq-btn-dark { display: inline-flex; align-items: center; justify-content: center; background: #0D0D0F; color: #FFFFFF !important; height: 46px; padding: 0 24px; font-size: 14.5px; align-self: flex-start; margin-top: auto; }
-  .tq-btn-dark:hover { background: #FF4D00; color: #FFFFFF !important; }
-  .tq-cta-note { margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.04em; color: #3A3A3D; }
-  .tq-sticky { display: none; }
-  @media (max-width: 860px) {
-    .tq-page { padding-bottom: 88px; }
-    .tq-sticky { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 42; gap: 10px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: #FFFFFF; border-top: 1px solid #ECECEC; }
-    .tq-sticky a { flex: 1; height: 48px; padding: 0 12px; font-size: 14.5px; }
-  }
-  .tq-burger { display: none; width: 44px; height: 44px; margin-right: -8px; border: 0; background: transparent; padding: 0; cursor: pointer; align-items: center; justify-content: center; }
-  .tq-burger span, .tq-burger span::before, .tq-burger span::after { display: block; width: 20px; height: 1.5px; background: #0D0D0F; position: relative; transition: transform 0.2s ease, opacity 0.2s ease, top 0.2s ease; }
-  .tq-burger span::before, .tq-burger span::after { content: ""; position: absolute; left: 0; }
-  .tq-burger span::before { top: -6px; }
-  .tq-burger span::after { top: 6px; }
-  .tq-burger.is-open span { background: transparent; }
-  .tq-burger.is-open span::before { top: 0; transform: rotate(45deg); }
-  .tq-burger.is-open span::after { top: 0; transform: rotate(-45deg); }
-  .tq-scrim { display: none; }
-  @media (max-width: 860px) {
-    .tq-burger { display: inline-flex; }
-    .tq-nav { display: none; position: absolute; top: 100%; left: 0; right: 0; z-index: 51; flex-direction: column; align-items: stretch; gap: 0; padding: 12px clamp(20px, 4vw, 44px) 24px; background: #FFFFFF; border-bottom: 1px solid #ECECEC; box-shadow: 0 16px 32px rgba(13,13,15,0.08); }
-    .tq-nav.is-open { display: flex; }
-    .tq-nav a { display: flex; align-items: center; min-height: 48px; font-size: 16px; }
-    .tq-demo { height: 48px; margin-top: 8px; }
-    .tq-scrim.is-open { display: block; position: fixed; inset: 74px 0 0 0; background: rgba(13,13,15,0.38); z-index: 45; }
-  }
-  @media (max-width: 860px) {
-    .tq-footer-inner { flex-direction: column; align-items: flex-start !important; gap: 20px !important; }
-    .tq-footer-credits { align-items: flex-start !important; gap: 6px !important; }
-  }
-</style>
-</helmet>
-<div class="tq-page" style="font-family: Archivo, Helvetica, sans-serif; background: #FFFFFF; color: #0D0D0F; overflow-x: hidden;">
-
-  <header class="tq-header">
-    <div class="tq-header-inner">
-      <a href="#top" class="tq-logo" onClick="{{ closeMenu }}"><img src="assets/taqtona-primary-dark.svg" alt="Taqtona" /></a>
-      <button type="button" class="tq-burger {{ burgerClass }}" onClick="{{ toggleMenu }}" aria-label="{{ menuLabel }}" aria-expanded="{{ menuExpanded }}">
-        <span></span>
-      </button>
-      <nav class="tq-nav {{ navClass }}">
-        <a href="#products" onClick="{{ closeMenu }}">Products</a>
-        <a href="#manufacturers" onClick="{{ closeMenu }}">Industries</a>
-        <a href="/contact" onClick="{{ closeMenu }}">Contact</a>
-        <a href="https://wa.me/916366273659?text=Hi%20Taqtona%2C%20I%20want%20a%2015-min%20demo%20for%20our%20shop%20floor." target="_blank" class="tq-demo" onClick="{{ closeMenu }}">Book a demo</a>
-      </nav>
-    </div>
-  </header>
-  <div class="tq-scrim {{ navClass }}" onClick="{{ closeMenu }}"></div>
-
-  <section id="top" style="max-width: 1240px; margin: 0 auto; padding: clamp(64px, 10vw, 120px) clamp(20px, 4vw, 44px) 0; text-align: center;">
-    <div style="display: flex; flex-direction: column; align-items: center; gap: 26px;">
-      <div style="display: inline-flex; align-items: center; gap: 12px; border: 1px solid #ECECEC; padding: 9px 18px; border-radius: 999px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #3A3A3D;">
-        <span style="width: 9px; height: 9px; border-radius: 50%; background: #FF4D00; display: block; animation: tq-pulse 2s ease-out infinite;"></span>
-        <span>AI for manufacturing</span>
-      </div>
-      <h1 style="margin: 0; font-size: clamp(42px, 7vw, 84px); line-height: 1.02; letter-spacing: -0.03em; font-weight: 600; max-width: 980px; text-wrap: balance;">{{ heroHeadline }}</h1>
-      <p style="margin: 0; max-width: 640px; font-size: clamp(16px, 2vw, 20px); line-height: 1.55; color: #3A3A3D; text-wrap: pretty;">Taqtona is the AI that runs your factory. It reads your engineering drawings, replans production on its own, and turns the CCTV you already have into eyes on every machine and every shift.</p>
-      <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; padding-top: 6px;">
-        <a href="https://wa.me/916366273659?text=Hi%20Taqtona%2C%20I%20want%20a%2015-min%20demo%20for%20our%20shop%20floor." target="_blank" class="tq-btn tq-btn-primary">Book a demo</a>
-        <a href="/contact" class="tq-btn tq-btn-ghost">Talk to us</a>
-      </div>
-    </div>
-  </section>
-
-  <section id="trust" style="margin-top: clamp(48px, 6vw, 80px); background: #F5F5F5; border-top: 1px solid #ECECEC;">
-    <div style="max-width: 1240px; margin: 0 auto; padding: clamp(56px, 8vw, 96px) clamp(20px, 4vw, 44px);">
-      <div style="display: flex; flex-direction: column; gap: 32px;">
-        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #3A3A3D; text-align: center;">Trusted by teams at</span>
-        <div style="overflow: hidden; width: 100%;">
-          <div class="tq-marquee-track" style="display: flex; align-items: center; gap: clamp(28px, 4vw, 48px); width: max-content;">
-            <div style="background: #FFFFFF; border: 1px solid #E7E7E9; border-radius: 20px; padding: 20px 32px; flex: none;"><img src="assets/clients/mawerk.png" alt="Mawerk" style="height: 84px; width: auto; display: block;" /></div>
-            <div style="background: #FFFFFF; border: 1px solid #E7E7E9; border-radius: 20px; padding: 20px 32px; flex: none;"><img src="assets/clients/hawk.png" alt="Hawk Aerospace" style="height: 84px; width: auto; display: block;" /></div>
-            <div style="background: #FFFFFF; border: 1px solid #E7E7E9; border-radius: 20px; padding: 20px 32px; flex: none;"><img src="assets/clients/lean-automation.png" alt="Lean Automation" style="height: 84px; width: auto; display: block;" /></div>
-            <div style="background: #FFFFFF; border: 1px solid #E7E7E9; border-radius: 20px; padding: 20px 32px; flex: none;"><img src="assets/clients/cim-tools.png" alt="CIM Tools" style="height: 84px; width: auto; display: block;" /></div>
-            <div style="background: #FFFFFF; border: 1px solid #E7E7E9; border-radius: 20px; padding: 20px 32px; flex: none;"><img src="assets/clients/komal-plast.png" alt="Komal Plast Machinery" style="height: 84px; width: auto; display: block;" /></div>
-            <div style="background: #FFFFFF; border: 1px solid #E7E7E9; border-radius: 20px; padding: 20px 32px; flex: none;"><img src="assets/clients/dautya.png" alt="Dautya Aerospace" style="height: 84px; width: auto; display: block;" /></div>
-            <div style="background: #FFFFFF; border: 1px solid #E7E7E9; border-radius: 20px; padding: 20px 32px; flex: none;"><img src="assets/clients/aequs.png" alt="Aequs" style="height: 84px; width: auto; display: block;" /></div>
-            <div style="background: #FFFFFF; border: 1px solid #E7E7E9; border-radius: 20px; padding: 20px 32px; flex: none;"><img src="assets/clients/mawerk.png" alt="" style="height: 84px; width: auto; display: block;" /></div>
-            <div style="background: #FFFFFF; border: 1px solid #E7E7E9; border-radius: 20px; padding: 20px 32px; flex: none;"><img src="assets/clients/hawk.png" alt="" style="height: 84px; width: auto; display: block;" /></div>
-            <div style="background: #FFFFFF; border: 1px solid #E7E7E9; border-radius: 20px; padding: 20px 32px; flex: none;"><img src="assets/clients/lean-automation.png" alt="" style="height: 84px; width: auto; display: block;" /></div>
-            <div style="background: #FFFFFF; border: 1px solid #E7E7E9; border-radius: 20px; padding: 20px 32px; flex: none;"><img src="assets/clients/cim-tools.png" alt="" style="height: 84px; width: auto; display: block;" /></div>
-            <div style="background: #FFFFFF; border: 1px solid #E7E7E9; border-radius: 20px; padding: 20px 32px; flex: none;"><img src="assets/clients/komal-plast.png" alt="" style="height: 84px; width: auto; display: block;" /></div>
-            <div style="background: #FFFFFF; border: 1px solid #E7E7E9; border-radius: 20px; padding: 20px 32px; flex: none;"><img src="assets/clients/dautya.png" alt="" style="height: 84px; width: auto; display: block;" /></div>
-            <div style="background: #FFFFFF; border: 1px solid #E7E7E9; border-radius: 20px; padding: 20px 32px; flex: none;"><img src="assets/clients/aequs.png" alt="" style="height: 84px; width: auto; display: block;" /></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="products" style="max-width: 1240px; margin: 0 auto; padding: clamp(72px, 9vw, 120px) clamp(20px, 4vw, 44px) 0;">
-    <h2 style="margin: 0 0 clamp(32px, 5vw, 56px); font-size: clamp(32px, 4.5vw, 48px); line-height: 1.1; letter-spacing: -0.02em; font-weight: 600; text-align: center;">Explore our products</h2>
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 28px;">
-
-      <article id="lens" style="border: 1px solid #E7E7E9; padding: clamp(22px, 3vw, 32px); display: flex; flex-direction: column; gap: 20px; background: #FFFFFF;" style-hover="border-color: #FF4D00;">
-        <div style="display: flex; align-items: center; gap: 12px;">
-          <img src="assets/taqtona-symbol-dark.svg" alt="" style="height: 21px; width: auto;" />
-          <span style="font-size: 23px; font-weight: 600; letter-spacing: -0.01em;">lens</span>
-        </div>
-        <div style="position: relative; height: 250px; background: #FAFAFB; border: 1px solid #EFEFF1; overflow: hidden;">
-          <div style="position: absolute; left: 6%; width: 50%; top: 62%; height: 1.5px; background: #3A3A3D;"></div>
-          <div style="position: absolute; left: 6%; top: 30%; bottom: 38%; width: 1.5px; background: #3A3A3D;"></div>
-          <div style="position: absolute; left: 6%; width: 38%; top: 30%; height: 1.5px; background: #3A3A3D;"></div>
-          <div style="position: absolute; left: 44%; top: 30%; height: 18%; width: 1.5px; background: #3A3A3D; transform: rotate(-38deg); transform-origin: top;"></div>
-          <div style="position: absolute; left: 14%; top: 44%; width: 24%; height: 1px; background: #C6C6C8;"></div>
-          <div style="position: absolute; left: 14%; top: 13%; padding: 3px 8px; border: 1px solid #C6C6C8; background: #FFFFFF; font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; color: #0D0D0F;">850.00 +0.05</div>
-          <div style="position: absolute; left: 22%; top: 44%; padding: 3px 8px; border: 1px solid #C6C6C8; background: #FFFFFF; font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; color: #0D0D0F;">250.00</div>
-          <div style="position: absolute; left: 18%; top: 74%; padding: 3px 8px; border: 1px solid #C6C6C8; background: #FFFFFF; font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; color: #0D0D0F;">Ø 80 H7</div>
-          <div style="position: absolute; left: 8%; top: 10%; width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid #FF4D00; color: #FF4D00; display: flex; align-items: center; justify-content: center; font-family: 'IBM Plex Mono', monospace; font-size: 11px; background: #FFFFFF;">1</div>
-          <div style="position: absolute; left: 46%; top: 55%; width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid #FF4D00; color: #FF4D00; display: flex; align-items: center; justify-content: center; font-family: 'IBM Plex Mono', monospace; font-size: 11px; background: #FFFFFF;">2</div>
-          <div style="position: absolute; left: 10%; top: 84%; width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid #FF4D00; color: #FF4D00; display: flex; align-items: center; justify-content: center; font-family: 'IBM Plex Mono', monospace; font-size: 11px; background: #FFFFFF;">3</div>
-          <div style="position: absolute; right: 14px; top: 14px; bottom: 14px; width: 34%; background: #FFFFFF; border: 1px solid #E7E7E9; padding: 12px; display: flex; flex-direction: column; gap: 8px;">
-            <span style="font-family: 'IBM Plex Mono', monospace; font-size: 9.5px; letter-spacing: 0.1em; color: #3A3A3D;">INSPECTION REPORT</span>
-            <div style="height: 7px; background: #F0F0F2;"></div>
-            <div style="height: 7px; background: #F0F0F2; width: 82%;"></div>
-            <div style="height: 7px; background: #F0F0F2; width: 90%;"></div>
-            <div style="height: 7px; background: #FFE3D6; width: 70%;"></div>
-            <div style="height: 7px; background: #F0F0F2; width: 86%;"></div>
-            <div style="margin-top: auto; display: flex; align-items: center; gap: 6px;">
-              <span style="width: 7px; height: 7px; border-radius: 50%; background: #FF4D00; animation: tq-blink 1.6s ease-in-out infinite;"></span>
-              <span style="font-family: 'IBM Plex Mono', monospace; font-size: 9px; color: #3A3A3D;">142 dims · 3.8s</span>
-            </div>
-          </div>
-        </div>
-        <h3 style="margin: 0; font-size: clamp(21px, 2.4vw, 26px); line-height: 1.2; letter-spacing: -0.01em; font-weight: 600;">Is your ballooning error prone?</h3>
-        <p style="margin: 0; font-size: 16px; line-height: 1.55; color: #3A3A3D; text-wrap: pretty;">Fully automated ballooning and inspection report generation straight from engineering drawings. Hours of manual dimension capture become seconds.</p>
-        <a href="https://wa.me/916366273659?text=Hi%20Taqtona%2C%20I%20want%20a%2015-min%20demo%20for%20our%20shop%20floor." target="_blank" class="tq-btn-dark">Book a demo</a>
-      </article>
-
-      <article id="os" style="border: 1px solid #E7E7E9; padding: clamp(22px, 3vw, 32px); display: flex; flex-direction: column; gap: 20px; background: #FFFFFF;" style-hover="border-color: #FF4D00;">
-        <div style="display: flex; align-items: center; gap: 12px;">
-          <img src="assets/taqtona-symbol-dark.svg" alt="" style="height: 21px; width: auto;" />
-          <span style="font-size: 23px; font-weight: 600; letter-spacing: -0.01em;">os</span>
-        </div>
-        <div style="height: 250px; background: #FAFAFB; border: 1px solid #EFEFF1; padding: 16px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; overflow: hidden;">
-          <div style="display: flex; flex-direction: column; gap: 8px;">
-            <span style="font-family: 'IBM Plex Mono', monospace; font-size: 9.5px; letter-spacing: 0.1em; color: #3A3A3D;">QUEUED</span>
-            <div style="background: #FFFFFF; border: 1px solid #E7E7E9; padding: 9px; display: flex; flex-direction: column; gap: 6px;"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 9.5px; color: #0D0D0F;">WO-1042</span><div style="height: 5px; background: #F0F0F2;"></div><div style="height: 5px; background: #F0F0F2; width: 60%;"></div></div>
-            <div style="background: #FFFFFF; border: 1px solid #E7E7E9; padding: 9px; display: flex; flex-direction: column; gap: 6px;"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 9.5px; color: #0D0D0F;">WO-1046</span><div style="height: 5px; background: #F0F0F2;"></div><div style="height: 5px; background: #F0F0F2; width: 72%;"></div></div>
-          </div>
-          <div style="display: flex; flex-direction: column; gap: 8px;">
-            <span style="font-family: 'IBM Plex Mono', monospace; font-size: 9.5px; letter-spacing: 0.1em; color: #3A3A3D;">IN PRODUCTION</span>
-            <div style="background: #FFFFFF; border: 1px solid #FF4D00; padding: 9px; display: flex; flex-direction: column; gap: 6px;">
-              <div style="display: flex; align-items: center; justify-content: space-between;"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 9.5px; color: #0D0D0F;">WO-1038</span><span style="width: 6px; height: 6px; border-radius: 50%; background: #FF4D00; animation: tq-blink 1.6s ease-in-out infinite;"></span></div>
-              <div style="height: 5px; background: #F0F0F2;"></div>
-              <div style="height: 5px; background: #FF4D00; width: 64%;"></div>
-              <span style="font-family: 'IBM Plex Mono', monospace; font-size: 8.5px; color: #FF4D00;">auto-rescheduled ↺</span>
-            </div>
-            <div style="background: #FFFFFF; border: 1px solid #E7E7E9; padding: 9px; display: flex; flex-direction: column; gap: 6px;"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 9.5px; color: #0D0D0F;">WO-1040</span><div style="height: 5px; background: #F0F0F2;"></div><div style="height: 5px; background: #C6C6C8; width: 38%;"></div></div>
-          </div>
-          <div style="display: flex; flex-direction: column; gap: 8px;">
-            <span style="font-family: 'IBM Plex Mono', monospace; font-size: 9.5px; letter-spacing: 0.1em; color: #3A3A3D;">DISPATCH</span>
-            <div style="background: #FFFFFF; border: 1px solid #E7E7E9; padding: 9px; display: flex; flex-direction: column; gap: 6px;"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 9.5px; color: #0D0D0F;">WO-1031</span><div style="height: 5px; background: #F0F0F2;"></div><div style="height: 5px; background: #0D0D0F; width: 100%;"></div></div>
-            <div style="background: #FFFFFF; border: 1px solid #E7E7E9; padding: 9px; display: flex; flex-direction: column; gap: 6px;"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 9.5px; color: #0D0D0F;">WO-1029</span><div style="height: 5px; background: #F0F0F2;"></div><div style="height: 5px; background: #0D0D0F; width: 100%;"></div></div>
-          </div>
-        </div>
-        <h3 style="margin: 0; font-size: clamp(21px, 2.4vw, 26px); line-height: 1.2; letter-spacing: -0.01em; font-weight: 600;">Running your shop floor on spreadsheets?</h3>
-        <p style="margin: 0; font-size: 16px; line-height: 1.55; color: #3A3A3D; text-wrap: pretty;">The new-generation ERP for engineering and manufacturing. Production, scheduling and inventory in one place — it plans, reschedules and chases exceptions for you.</p>
-        <a href="https://wa.me/916366273659?text=Hi%20Taqtona%2C%20I%20want%20a%2015-min%20demo%20for%20our%20shop%20floor." target="_blank" class="tq-btn-dark">Book a demo</a>
-      </article>
-
-      <article id="vision" style="border: 1px solid #E7E7E9; padding: clamp(22px, 3vw, 32px); display: flex; flex-direction: column; gap: 20px; background: #FFFFFF;" style-hover="border-color: #FF4D00;">
-        <div style="display: flex; align-items: center; gap: 12px;">
-          <img src="assets/taqtona-symbol-dark.svg" alt="" style="height: 21px; width: auto;" />
-          <span style="font-size: 23px; font-weight: 600; letter-spacing: -0.01em;">vision</span>
-          <span style="margin-left: auto; padding: 5px 12px; border: 1px solid #FF4D00; color: #FF4D00; font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase;">Coming soon</span>
-        </div>
-        <div style="height: 250px; background: #FAFAFB; border: 1px solid #EFEFF1; padding: 16px; display: grid; grid-template-columns: 1.15fr 1fr; gap: 12px; overflow: hidden;">
-          <div style="position: relative; height: 100%; background: #FFFFFF; border: 1px solid #E7E7E9; overflow: hidden;"><svg viewBox="0 0 200 120" preserveAspectRatio="none" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block;"><line x1="0" y1="120" x2="60" y2="44" stroke="#EFEFF1" stroke-width="1"></line><line x1="200" y1="120" x2="140" y2="44" stroke="#EFEFF1" stroke-width="1"></line><line x1="0" y1="44" x2="200" y2="44" stroke="#EFEFF1" stroke-width="1"></line></svg><span style="position: absolute; top: 9px; left: 10px; font-family: 'IBM Plex Mono', monospace; font-size: 9px; letter-spacing: 0.1em; color: #3A3A3D;">CAM 01 · MAIN GATE</span><div style="position: absolute; left: 8%; top: 30%; width: 3px; height: 58%; border: 0; background: #C6C6C8;"></div><div style="position: absolute; right: 8%; top: 30%; width: 3px; height: 58%; border: 0; background: #C6C6C8;"></div><div style="position: absolute; left: 8%; top: 30%; width: 84%; height: 3px; border: 0; background: #C6C6C8;"></div><div style="position: absolute; left: calc(50% - 16px); top: 42%; width: 32px; height: 44%; border: 1.5px solid #FF4D00;"></div><div style="position: absolute; left: calc(50% - 4px); top: 50%; width: 8px; height: 8px; border-radius: 50%; background: #3A3A3D;"></div><div style="position: absolute; left: calc(calc(50% - 4px) - 1px); top: calc(50% + 10px); width: 10px; height: 15px; background: #3A3A3D;"></div><span style="position: absolute; left: 50%; transform: translateX(-50%); top: calc(42% - 16px); padding: 2px 6px; background: #FF4D00; color: #FFFFFF; font-family: 'IBM Plex Mono', monospace; font-size: 8.5px; letter-spacing: 0.04em; white-space: nowrap;">EMP-0142 · IN 08:57</span></div>
-          <div style="background: #FFFFFF; border: 1px solid #E7E7E9; padding: 12px; display: flex; flex-direction: column;">
-            <span style="font-family: 'IBM Plex Mono', monospace; font-size: 9.5px; letter-spacing: 0.1em; color: #3A3A3D; margin-bottom: 6px;">IN / OUT · TODAY</span>
-            <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 5px 0; white-space: nowrap; border-bottom: 1px solid #F0F0F2; font-family: 'IBM Plex Mono', monospace; font-size: 9.5px; color: #3A3A3D;"><span>EMP-0142</span><span style="color: #0D0D0F;">IN 08:57</span></div>
-            <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 5px 0; white-space: nowrap; border-bottom: 1px solid #F0F0F2; font-family: 'IBM Plex Mono', monospace; font-size: 9.5px; color: #3A3A3D;"><span>EMP-0217</span><span style="color: #FF4D00;">IN 09:14</span></div>
-            <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 5px 0; white-space: nowrap; border-bottom: 1px solid #F0F0F2; font-family: 'IBM Plex Mono', monospace; font-size: 9.5px; color: #3A3A3D;"><span>EMP-0088</span><span style="color: #0D0D0F;">IN 08:49</span></div>
-            <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 5px 0; white-space: nowrap; font-family: 'IBM Plex Mono', monospace; font-size: 9.5px; color: #3A3A3D;"><span>EMP-0301</span><span style="color: #0D0D0F;">OUT 13:02</span></div>
-            <div style="margin-top: auto; display: flex; align-items: center; gap: 6px;">
-              <span style="width: 7px; height: 7px; border-radius: 50%; background: #FF4D00; animation: tq-blink 1.6s ease-in-out infinite;"></span>
-              <span style="font-family: 'IBM Plex Mono', monospace; font-size: 9px; color: #3A3A3D;">46 / 48 present</span>
-            </div>
-          </div>
-        </div>
-        <h3 style="margin: 0; font-size: clamp(21px, 2.4vw, 26px); line-height: 1.2; letter-spacing: -0.01em; font-weight: 600;">Do you know who is on your floor right now?</h3>
-        <p style="margin: 0; font-size: 16px; line-height: 1.55; color: #3A3A3D; text-wrap: pretty;">AI on the CCTV cameras you already have. It logs every worker in and out, and turns the footage into attendance, headcount and machine efficiency you can act on.</p>
-        <a href="https://wa.me/916366273659?text=Hi%20Taqtona%2C%20I%E2%80%99d%20like%20early%20access%20to%20Taqtona%20vision." target="_blank" class="tq-btn-dark">Get early access</a>
-      </article>
-
-      <article id="costing" style="border: 1px solid #E7E7E9; padding: clamp(22px, 3vw, 32px); display: flex; flex-direction: column; gap: 20px; background: #FFFFFF;" style-hover="border-color: #FF4D00;">
-        <div style="display: flex; align-items: center; gap: 12px;">
-          <img src="assets/taqtona-symbol-dark.svg" alt="" style="height: 21px; width: auto;" />
-          <span style="font-size: 23px; font-weight: 600; letter-spacing: -0.01em;">costing</span>
-          <span style="margin-left: auto; padding: 5px 12px; border: 1px solid #FF4D00; color: #FF4D00; font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase;">Coming soon</span>
-        </div>
-        <div style="height: 250px; background: #FAFAFB; border: 1px solid #EFEFF1; display: grid; grid-template-columns: 1fr 1.1fr; overflow: hidden;">
-          <div style="position: relative; display: flex; align-items: center; justify-content: center;">
-            <svg viewBox="0 0 160 150" style="width: 70%; height: auto; display: block;">
-              <polygon points="80,15 140,45 80,75 20,45" fill="none" stroke="#0D0D0F" stroke-width="1.5"></polygon>
-              <polygon points="20,45 80,75 80,135 20,105" fill="none" stroke="#0D0D0F" stroke-width="1.5"></polygon>
-              <polygon points="140,45 80,75 80,135 140,105" fill="none" stroke="#0D0D0F" stroke-width="1.5"></polygon>
-              <rect x="132" y="38" width="12" height="12" fill="#FF4D00"></rect>
-            </svg>
-            <span style="position: absolute; bottom: 12px; left: 16px; font-family: 'IBM Plex Mono', monospace; font-size: 9.5px; letter-spacing: 0.1em; color: #3A3A3D;">STEP · 84 KB</span>
-          </div>
-          <div style="border-left: 1px solid #EFEFF1; background: #FFFFFF; padding: 16px; display: flex; flex-direction: column; gap: 10px;">
-            <span style="font-family: 'IBM Plex Mono', monospace; font-size: 9.5px; letter-spacing: 0.1em; color: #3A3A3D;">DFM + COST BREAKDOWN</span>
-            <div style="display: flex; flex-direction: column; gap: 4px;"><div style="display: flex; justify-content: space-between; font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: #3A3A3D;"><span>Material</span><span>38%</span></div><div style="height: 6px; background: #F0F0F2;"><div style="height: 6px; width: 38%; background: #0D0D0F;"></div></div></div>
-            <div style="display: flex; flex-direction: column; gap: 4px;"><div style="display: flex; justify-content: space-between; font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: #3A3A3D;"><span>Machining</span><span>44%</span></div><div style="height: 6px; background: #F0F0F2;"><div style="height: 6px; width: 44%; background: #FF4D00;"></div></div></div>
-            <div style="display: flex; flex-direction: column; gap: 4px;"><div style="display: flex; justify-content: space-between; font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: #3A3A3D;"><span>Finishing</span><span>18%</span></div><div style="height: 6px; background: #F0F0F2;"><div style="height: 6px; width: 18%; background: #C6C6C8;"></div></div></div>
-            <div style="margin-top: auto; border-top: 1px solid #EFEFF1; padding-top: 10px; display: flex; justify-content: space-between; align-items: center;">
-              <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: #3A3A3D;">UNIT COST</span>
-              <span style="font-size: 18px; font-weight: 600;">₹ 412.60</span>
-            </div>
-          </div>
-        </div>
-        <h3 style="margin: 0; font-size: clamp(21px, 2.4vw, 26px); line-height: 1.2; letter-spacing: -0.01em; font-weight: 600;">Missing RFQs because of slow DFM turnaround?</h3>
-        <p style="margin: 0; font-size: 16px; line-height: 1.55; color: #3A3A3D; text-wrap: pretty;">Upload a 3D part file and get instant costing with a professional DFM report you can send back the same hour.</p>
-        <a href="https://wa.me/916366273659?text=Hi%20Taqtona%2C%20I%E2%80%99d%20like%20early%20access%20to%20Taqtona%20costing." target="_blank" class="tq-btn-dark">Get early access</a>
-      </article>
-
-    </div>
-  </section>
-
-  <section id="manufacturers" style="max-width: 1240px; margin: 0 auto; padding: clamp(80px, 10vw, 140px) clamp(20px, 4vw, 44px) 0;">
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: clamp(36px, 5vw, 72px); border-top: 1px solid #ECECEC; padding-top: clamp(40px, 6vw, 64px); align-items: center;">
-      <div style="display: flex; flex-direction: column; gap: 28px;">
-        <h2 style="margin: 0; font-size: clamp(36px, 5vw, 56px); line-height: 1.05; letter-spacing: -0.025em; font-weight: 600;">Designed for <span style="color: #FF4D00;">every</span> manufacturer</h2>
-        <div style="display: flex; align-items: center; gap: 18px; flex-wrap: wrap; font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase;">
-          <span>zero install</span>
-          <span style="color: #C6C6C8;">|</span>
-          <span>zero training</span>
-          <span style="color: #C6C6C8;">|</span>
-          <span>zero complexity</span>
-        </div>
-        <p style="margin: 0; max-width: 480px; font-size: 17px; line-height: 1.55; color: #3A3A3D;">Taqtona builds for machine shops, contract manufacturers and OEMs — from a single cell to a multi-plant operation.</p>
-      </div>
-      <div style="border-left: 1px solid #ECECEC; padding-left: clamp(24px, 4vw, 48px); display: flex; flex-direction: column; gap: 12px; align-items: flex-start;">
-        <sc-for list="{{ industries }}" as="ind" hint-placeholder-count="5">
-          <span style="font-size: {{ ind.fs }}; font-weight: {{ ind.fw }}; letter-spacing: -0.02em; line-height: 1.15; color: {{ ind.color }}; transition: color 0.5s ease;">{{ ind.name }}</span>
-        </sc-for>
-      </div>
-    </div>
-  </section>
-
-  <section id="factory-vision" style="max-width: 1240px; margin: 0 auto; padding: clamp(80px, 10vw, 140px) clamp(20px, 4vw, 44px) 0;">
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: clamp(36px, 5vw, 72px); border-top: 1px solid #ECECEC; padding-top: clamp(40px, 6vw, 64px); align-items: center;">
-      <div style="display: flex; flex-direction: column; gap: 24px;">
-        <div style="display: flex; align-items: center; gap: 10px;">
-          <span style="width: 9px; height: 9px; border-radius: 50%; background: #FF4D00; display: block; animation: tq-pulse 2s ease-out infinite;"></span>
-          <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #3A3A3D;">Coming soon · Taqtona vision</span>
-        </div>
-        <h2 style="margin: 0; font-size: clamp(36px, 5vw, 56px); line-height: 1.05; letter-spacing: -0.025em; font-weight: 600;">Your whole factory, <span style="color: #FF4D00;">live</span> on one screen</h2>
-        <p style="margin: 0; max-width: 500px; font-size: 17px; line-height: 1.55; color: #3A3A3D;">Taqtona vision puts AI on the CCTV cameras you already have. It logs every worker in and out, shows who is on the floor, calculates efficiency as the work happens, and flags what needs attention before it costs you a shift.</p>
-        <div style="display: flex; align-items: center; gap: 18px; flex-wrap: wrap; font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase;">
-          <span>existing cctv</span>
-          <span style="color: #C6C6C8;">|</span>
-          <span>no punch cards</span>
-        </div>
-        <a href="https://wa.me/916366273659?text=Hi%20Taqtona%2C%20I%E2%80%99d%20like%20early%20access%20to%20Taqtona%20vision." target="_blank" class="tq-btn tq-btn-primary" style="align-self: flex-start;">Get early access</a>
-      </div>
-      <div style="background: #FAFAFB; border: 1px solid #EFEFF1; padding: 16px; display: flex; flex-direction: column; gap: 12px;">
-        <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px;">
-          <span style="font-family: 'IBM Plex Mono', monospace; font-size: 9.5px; letter-spacing: 0.1em; color: #3A3A3D;">FACTORY FLOOR · 14 CAMERAS</span>
-          <span style="display: flex; align-items: center; gap: 6px; font-family: 'IBM Plex Mono', monospace; font-size: 9.5px; letter-spacing: 0.1em; color: #3A3A3D;"><span style="width: 7px; height: 7px; border-radius: 50%; background: #FF4D00; animation: tq-blink 1.6s ease-in-out infinite;"></span>LIVE</span>
-        </div>
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
-          <div style="position: relative; height: clamp(120px, 13vw, 156px); background: #FFFFFF; border: 1px solid #E7E7E9; overflow: hidden;"><svg viewBox="0 0 200 120" preserveAspectRatio="none" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block;"><line x1="0" y1="120" x2="60" y2="44" stroke="#EFEFF1" stroke-width="1"></line><line x1="200" y1="120" x2="140" y2="44" stroke="#EFEFF1" stroke-width="1"></line><line x1="0" y1="44" x2="200" y2="44" stroke="#EFEFF1" stroke-width="1"></line></svg><span style="position: absolute; top: 9px; left: 10px; font-family: 'IBM Plex Mono', monospace; font-size: 9px; letter-spacing: 0.1em; color: #3A3A3D;">CAM 01 · MAIN GATE</span><div style="position: absolute; left: 8%; top: 30%; width: 3px; height: 58%; border: 0; background: #C6C6C8;"></div><div style="position: absolute; right: 8%; top: 30%; width: 3px; height: 58%; border: 0; background: #C6C6C8;"></div><div style="position: absolute; left: 8%; top: 30%; width: 84%; height: 3px; border: 0; background: #C6C6C8;"></div><div style="position: absolute; left: calc(50% - 16px); top: 42%; width: 32px; height: 44%; border: 1.5px solid #FF4D00;"></div><div style="position: absolute; left: calc(50% - 4px); top: 50%; width: 8px; height: 8px; border-radius: 50%; background: #3A3A3D;"></div><div style="position: absolute; left: calc(calc(50% - 4px) - 1px); top: calc(50% + 10px); width: 10px; height: 15px; background: #3A3A3D;"></div><span style="position: absolute; left: 50%; transform: translateX(-50%); top: calc(42% - 16px); padding: 2px 6px; background: #FF4D00; color: #FFFFFF; font-family: 'IBM Plex Mono', monospace; font-size: 8.5px; letter-spacing: 0.04em; white-space: nowrap;">EMP-0142 · IN 08:57</span></div>
-          <div style="position: relative; height: clamp(120px, 13vw, 156px); background: #FFFFFF; border: 1px solid #E7E7E9; overflow: hidden;"><svg viewBox="0 0 200 120" preserveAspectRatio="none" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block;"><line x1="0" y1="120" x2="60" y2="44" stroke="#EFEFF1" stroke-width="1"></line><line x1="200" y1="120" x2="140" y2="44" stroke="#EFEFF1" stroke-width="1"></line><line x1="0" y1="44" x2="200" y2="44" stroke="#EFEFF1" stroke-width="1"></line></svg><span style="position: absolute; top: 9px; left: 10px; font-family: 'IBM Plex Mono', monospace; font-size: 9px; letter-spacing: 0.1em; color: #3A3A3D;">CAM 03 · BAY B</span><div style="position: absolute; left: 14%; top: 42%; width: 42%; height: 38%; border: 1px solid #C6C6C8; background: #F0F0F2;"></div><div style="position: absolute; left: 10%; top: 36%; width: 50%; height: 50%; border: 1.5px solid #0D0D0F;"></div><span style="position: absolute; left: 10%; top: calc(36% - 16px); padding: 2px 6px; background: #0D0D0F; color: #FFFFFF; font-family: 'IBM Plex Mono', monospace; font-size: 8.5px; letter-spacing: 0.04em; white-space: nowrap;">VMC-02 · RUN</span><div style="position: absolute; left: 68%; top: 52%; width: 20%; height: 38%; border: 1.5px dashed #0D0D0F;"></div><div style="position: absolute; left: calc(78% - 4px); top: 58%; width: 8px; height: 8px; border-radius: 50%; background: #3A3A3D;"></div><div style="position: absolute; left: calc(calc(78% - 4px) - 1px); top: calc(58% + 10px); width: 10px; height: 15px; background: #3A3A3D;"></div><span style="position: absolute; right: 4%; top: calc(52% - 16px); padding: 2px 6px; background: #0D0D0F; color: #FFFFFF; font-family: 'IBM Plex Mono', monospace; font-size: 8.5px; letter-spacing: 0.04em; white-space: nowrap;">EMP-0088</span></div>
-        </div>
-        <div style="display: grid; grid-template-columns: 1.2fr 1fr; gap: 12px;">
-          <div style="background: #FFFFFF; border: 1px solid #E7E7E9; padding: 12px; display: flex; flex-direction: column;">
-            <span style="font-family: 'IBM Plex Mono', monospace; font-size: 9.5px; letter-spacing: 0.1em; color: #3A3A3D; margin-bottom: 6px;">IN / OUT · TODAY</span>
-            <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 5px 0; white-space: nowrap; border-bottom: 1px solid #F0F0F2; font-family: 'IBM Plex Mono', monospace; font-size: 9.5px; color: #3A3A3D;"><span>EMP-0142</span><span style="color: #0D0D0F;">IN 08:57</span></div>
-            <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 5px 0; white-space: nowrap; border-bottom: 1px solid #F0F0F2; font-family: 'IBM Plex Mono', monospace; font-size: 9.5px; color: #3A3A3D;"><span>EMP-0217</span><span style="color: #FF4D00;">IN 09:14</span></div>
-            <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 5px 0; white-space: nowrap; border-bottom: 1px solid #F0F0F2; font-family: 'IBM Plex Mono', monospace; font-size: 9.5px; color: #3A3A3D;"><span>EMP-0088</span><span style="color: #0D0D0F;">IN 08:49</span></div>
-            <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 5px 0; white-space: nowrap; border-bottom: 1px solid #F0F0F2; font-family: 'IBM Plex Mono', monospace; font-size: 9.5px; color: #3A3A3D;"><span>EMP-0301</span><span style="color: #0D0D0F;">OUT 13:02</span></div>
-            <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 5px 0; white-space: nowrap; font-family: 'IBM Plex Mono', monospace; font-size: 9.5px; color: #3A3A3D;"><span>EMP-0019</span><span style="color: #0D0D0F;">OUT 17:31</span></div>
-            <div style="margin-top: auto; padding-top: 10px; display: flex; align-items: center; gap: 6px;"><span style="width: 7px; height: 7px; border-radius: 50%; background: #FF4D00; animation: tq-blink 1.6s ease-in-out infinite;"></span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 9px; color: #3A3A3D;">avg on site · 8h 12m</span></div>
-          </div>
-          <div style="display: grid; grid-template-rows: repeat(3, 1fr); gap: 12px;">
-            <div style="background: #FFFFFF; border: 1px solid #E7E7E9; padding: 12px; display: flex; flex-direction: column; gap: 4px;"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 9.5px; letter-spacing: 0.1em; color: #3A3A3D;">PRESENT</span><span style="font-size: clamp(18px, 2vw, 22px); font-weight: 600; color: #0D0D0F; line-height: 1.1;">46 / 48</span></div>
-            <div style="background: #FFFFFF; border: 1px solid #E7E7E9; padding: 12px; display: flex; flex-direction: column; gap: 4px;"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 9.5px; letter-spacing: 0.1em; color: #3A3A3D;">LATE</span><span style="font-size: clamp(18px, 2vw, 22px); font-weight: 600; color: #FF4D00; line-height: 1.1;">3</span></div>
-            <div style="background: #FFFFFF; border: 1px solid #E7E7E9; padding: 12px; display: flex; flex-direction: column; gap: 4px;"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 9.5px; letter-spacing: 0.1em; color: #3A3A3D;">EFFICIENCY</span><span style="font-size: clamp(18px, 2vw, 22px); font-weight: 600; color: #0D0D0F; line-height: 1.1;">87%</span><div style="height: 6px; background: #F0F0F2; margin-top: 4px;"><div style="height: 6px; width: 87%; background: #FF4D00;"></div></div></div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: clamp(24px, 3vw, 40px); margin-top: clamp(48px, 6vw, 72px);">
-      <div style="border-top: 1px solid #ECECEC; padding-top: 20px; display: flex; flex-direction: column; gap: 10px;"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: #FF4D00;">01</span><h3 style="margin: 0; font-size: 19px; line-height: 1.25; letter-spacing: -0.01em; font-weight: 600;">In and out, automatically</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3A3A3D; text-wrap: pretty;">Every worker’s entry and exit logged from the gate cameras. Attendance, late arrivals and hours on site, with no punch cards.</p></div>
-      <div style="border-top: 1px solid #ECECEC; padding-top: 20px; display: flex; flex-direction: column; gap: 10px;"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: #FF4D00;">02</span><h3 style="margin: 0; font-size: 19px; line-height: 1.25; letter-spacing: -0.01em; font-weight: 600;">Who is where, live</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3A3A3D; text-wrap: pretty;">Headcount by line and shift, so you know who is at their station and where you are short.</p></div>
-      <div style="border-top: 1px solid #ECECEC; padding-top: 20px; display: flex; flex-direction: column; gap: 10px;"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: #FF4D00;">03</span><h3 style="margin: 0; font-size: 19px; line-height: 1.25; letter-spacing: -0.01em; font-weight: 600;">Efficiency, calculated</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3A3A3D; text-wrap: pretty;">Utilization and idle time per machine and line, worked out from the footage. No manual logs.</p></div>
-      <div style="border-top: 1px solid #ECECEC; padding-top: 20px; display: flex; flex-direction: column; gap: 10px;"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: #FF4D00;">04</span><h3 style="margin: 0; font-size: 19px; line-height: 1.25; letter-spacing: -0.01em; font-weight: 600;">Safety, flagged</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3A3A3D; text-wrap: pretty;">PPE checks and restricted-zone alerts the moment they happen, instead of scrubbing through hours of video.</p></div>
-    </div>
-  </section>
-
-  <section id="contact" style="max-width: 1240px; margin: 0 auto; padding: clamp(72px, 9vw, 110px) clamp(20px, 4vw, 44px);">
-    <div style="display: flex; align-items: center; justify-content: space-between; gap: 40px; flex-wrap: wrap;">
-      <div style="display: flex; flex-direction: column; gap: 16px;">
-        <div style="display: flex; align-items: center; gap: 10px;">
-          <span style="width: 9px; height: 9px; border-radius: 50%; background: #FF4D00; display: block; animation: tq-pulse 2s ease-out infinite;"></span>
-          <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #3A3A3D;">Live in days, not quarters</span>
-        </div>
-        <h2 style="margin: 0; font-size: clamp(30px, 4.2vw, 46px); line-height: 1.08; letter-spacing: -0.025em; font-weight: 600; max-width: 640px;">See Taqtona run on your own shop floor.</h2>
-        <p class="tq-cta-note">Bring your drawings and production schedule. We’ll walk your team through it on your own data, in 15 minutes.</p>
-      </div>
-      <div style="display: flex; flex-wrap: wrap; gap: 12px;">
-        <a href="https://wa.me/916366273659?text=Hi%20Taqtona%2C%20I%20want%20a%2015-min%20demo%20for%20our%20shop%20floor." target="_blank" class="tq-btn tq-btn-primary" style="height: 56px; padding: 0 32px;">Book a demo</a>
-        <a href="/contact" class="tq-btn tq-btn-ghost" style="height: 56px;">Talk to us</a>
-      </div>
-    </div>
-  </section>
-
-  <footer style="border-top: 1px solid #ECECEC;">
-    <div class="tq-footer-inner" style="max-width: 1240px; margin: 0 auto; padding: 36px clamp(20px, 4vw, 44px); display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;">
-      <img src="assets/taqtona-primary-dark.svg" alt="Taqtona" style="height: 20px; width: auto;" />
-      <nav style="display: flex; gap: clamp(18px, 3vw, 30px); font-size: 14px; color: #3A3A3D; flex-wrap: wrap;">
-        <a href="/contact" style="color: #3A3A3D;">Contact</a>
-        <a href="#top" style="color: #3A3A3D;">Terms</a>
-        <a href="#top" style="color: #3A3A3D;">Privacy</a>
-        <a href="#top" style="color: #3A3A3D;">Security</a>
-      </nav>
-      <div class="tq-footer-credits" style="display: flex; flex-direction: column; align-items: flex-end; gap: 4px;">
-        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #A6A6A9;">© 2026 Taqtona. All rights reserved.</span>
-        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 15px; color: #3A3A3D;">An Apratim Product.</span>
-      </div>
-    </div>
-  </footer>
-
-  <div class="tq-sticky">
-    <a href="/contact" class="tq-btn tq-btn-ghost">Talk to us</a>
-    <a href="https://wa.me/916366273659?text=Hi%20Taqtona%2C%20I%20want%20a%2015-min%20demo%20for%20our%20shop%20floor." target="_blank" class="tq-btn tq-btn-primary">Book a demo</a>
+<header class="top"><div class="wrap">
+  <a class="logo" href="/"><img src="/assets/taqtona-primary-dark.svg" alt="Taqtona home"></a>
+  <nav aria-label="Main"><a href="#erp">ERP</a><a href="#cctv">CCTV</a><a href="#drawings">Drawings</a><a href="/contact">Contact</a></nav>
+  <a class="btn" href="https://wa.me/916366273659?text=Hi%20Taqtona%2C%20I%20want%20a%2015-min%20demo%20for%20our%20shop%20floor." target="_blank" rel="noopener">Book a demo</a>
+</div></header>
+<main>
+<section class="hero"><div class="wrap">
+  <div class="copy">
+    <div><div class="back"><span>Supported by</span><img src="/assets/nvidia.svg" alt="NVIDIA" width="94" height="18"><img src="/assets/aws.svg" alt="Amazon Web Services" width="37" height="22"></div>
+    <h1>AI for manufacturing</h1></div>
+    <div><p class="what">The ERP that runs your machine shop, with AI built in.</p><p>Ask it about any order. Let it count from your CCTV. Give it a drawing and get the inspection report.</p>
+    <div class="acts"><a class="btn" href="https://wa.me/916366273659?text=Hi%20Taqtona%2C%20I%20want%20a%2015-min%20demo%20for%20our%20shop%20floor." target="_blank" rel="noopener">Book a 15-minute demo</a><a class="link" href="#parts">See what it does</a></div></div>
   </div>
+  <video poster="/assets/video/erp-assistant.jpg" muted loop playsinline preload="none" data-play aria-label="Taqtona ERP and its AI assistant in use. Click to pause or play."><source src="/assets/video/erp-assistant-mobile.mp4" type="video/mp4" media="(max-width: 600px)"><source src="/assets/video/erp-assistant.mp4" type="video/mp4"></video>
+</div></section>
 
-</div>
-</x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;heroHeadline&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;AI for manufacturing, made simple&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
-class Component extends DCLogic {
-  state = { activeInd: 0, menuOpen: false };
-  componentDidMount() {
-    this._indTimer = setInterval(() => {
-      this.setState(s => ({ activeInd: (s.activeInd + 1) % 5 }));
-    }, 1500);
+<section class="wrap trust">
+  <div><p>Trusted by teams at</p><ul class="logos"><li><img src="/assets/clients/mawerk.png" alt="Mawerk"></li><li><img src="/assets/clients/hawk.png" alt="Hawk Aerospace"></li><li><img src="/assets/clients/lean-automation.png" alt="Lean Automation"></li><li><img src="/assets/clients/cim-tools.png" alt="CIM Tools"></li><li><img src="/assets/clients/komal-plast.png" alt="Komal Plast Machinery"></li><li><img src="/assets/clients/dautya.png" alt="Dautya Aerospace"></li><li><img src="/assets/clients/aequs.png" alt="Aequs"></li></ul></div>
+</section>
+
+<section class="parts" id="parts"><div class="wrap">
+  <h2>Three products for one shop floor</h2>
+  <p class="lede">Built for machine shops, contract manufacturers and OEMs in aerospace, defence, automotive and industrial work.</p>
+  <ul>
+    <li><a href="#erp"><h3>ERP<small>Taqtona os</small></h3><p>Orders, stock, work orders, machine plans, quality and invoices in one system, with an AI assistant you can ask.</p><span>Instead of <b>spreadsheets and phone calls</b></span></a></li>
+    <li><a href="#cctv"><h3>CCTV monitoring<small>Taqtona vision</small></h3><p>Watches your cameras to count goods, spot stopped machines and log people and vehicles.</p><span>Instead of <b>registers and manual counts</b></span></a></li>
+    <li><a href="#drawings"><h3>Drawing ballooning<small>Taqtona lens</small></h3><p>Reads an engineering drawing, numbers every dimension and prepares the inspection report.</p><span>Instead of <b>marking up drawings by hand</b></span></a></li>
+  </ul>
+</div></section>
+
+<section class="wrap part" id="erp">
+  <div class="head"><h2>Follow every order from PO to invoice</h2><p>Taqtona os is the ERP. Each step updates the next, so sales, planning, stores, quality and accounts all work from the same record.</p></div>
+  <ol class="flow"><li><b>Customer PO</b>Parts, quantities and due dates</li><li><b>Work order</b>Released to the shop floor</li><li><b>Machine plan</b>Released work is scheduled by machine</li><li><b>Quality</b>Inspections and non-conformances</li><li><b>Dispatch</b>What has gone and what is owed</li><li><b>Invoice</b>GST invoice raised from the delivery</li></ol>
+  <div class="shots">
+    <figure><img src="/assets/screens/machine-plan.jpg" width="1640" height="700" loading="lazy" alt="Weekly machine plan showing work orders against each machine"><figcaption><b>Machine plan.</b> See which job is on which machine this week, and how loaded each one is.</figcaption></figure>
+    <figure><img src="/assets/screens/invoice.jpg" width="1640" height="700" loading="lazy" alt="GST invoice with payment status and line items"><figcaption><b>Invoice.</b> Raised from the delivery, with GST worked out and payments tracked.</figcaption></figure>
+  </div>
+  <div class="ask">
+    <div><h3>Ask it a question instead of hunting for a report</h3><p>The AI assistant answers from your live records. It only reads them and never changes them. Try one:</p><div role="tablist" aria-label="Example questions" aria-orientation="vertical"><button role="tab" id="t-overdue" aria-controls="answer" aria-selected="false" tabindex="-1" data-img="/assets/screens/ask-overdue.jpg" data-alt="One overdue work order, WO-000004, three days late" data-h="470">Which work orders are overdue?</button><button role="tab" id="t-dispatch" aria-controls="answer" aria-selected="true" tabindex="0" data-img="/assets/screens/ask-dispatch.jpg" data-alt="180 of 280 pieces still owed, due in 20 days, with a breakdown by line" data-h="662">How much of this customer’s order is still to dispatch?</button><button role="tab" id="t-quality" aria-controls="answer" aria-selected="false" tabindex="-1" data-img="/assets/screens/ask-quality.jpg" data-alt="One line of titanium bar, 45 pieces, received today" data-h="740">Which received material is waiting for Quality?</button></div></div>
+    <div><div class="answer" id="answer" role="tabpanel" aria-labelledby="t-dispatch"><img src="/assets/screens/ask-dispatch.jpg" width="760" height="662" alt="180 of 280 pieces still owed, due in 20 days, with a breakdown by line"></div><p class="note">Real assistant answers, on sample data.</p></div>
+  </div>
+</section>
+
+<section class="wrap part" id="cctv">
+  <div class="head"><h2>Get the count from the cameras you already have</h2><p>Taqtona vision adds AI to your existing CCTV. Drag the handle to see the same loading bay with and without it.</p></div>
+  <div class="ba"><video class="after" src="/assets/video/bags-after.mp4" poster="/assets/video/bags-after.jpg" muted loop playsinline preload="none" data-play></video><video class="before" src="/assets/video/bags-before.mp4" poster="/assets/video/bags-before.jpg" muted loop playsinline preload="none" data-play></video><span>Your camera</span><span>With Taqtona</span><i></i><input type="range" min="0" max="100" value="50" aria-label="Compare your camera with Taqtona vision"></div>
+  <div class="clips"><figure><video src="/assets/video/count.mp4" poster="/assets/video/count.jpg" muted loop playsinline preload="none" data-play aria-label="Bag counting"></video><figcaption>Counts bags as they cross the line.</figcaption></figure><figure><video src="/assets/video/machines.mp4" poster="/assets/video/machines.jpg" muted loop playsinline preload="none" data-play aria-label="Machine stoppage"></video><figcaption>Marks which machines are running and which have stopped.</figcaption></figure><figure><video src="/assets/video/vehicle.mp4" poster="/assets/video/vehicle.jpg" muted loop playsinline preload="none" data-play aria-label="Vehicle log"></video><figcaption>Logs vehicles arriving, with number plate and time on site.</figcaption></figure></div>
+  <ul class="sees"><li><b>Attendance</b>Entry and exit times from the gate camera.</li><li><b>Headcount</b>Who is on each line and shift.</li><li><b>Machine use</b>Running and idle time per machine.</li><li><b>Safety</b>Alerts for missing PPE and restricted areas.</li></ul>
+</section>
+
+<section class="wrap part" id="drawings">
+  <div class="head"><h2>Upload a drawing, get the inspection report</h2><p>Taqtona lens finds every dimension on the drawing, gives each one a numbered balloon, and lists them in a report your quality team can fill in. Hours of manual work take seconds.</p></div>
+  <div class="lens"><div><svg viewBox="0 0 560 440" role="img" aria-label="Drawing of a bearing plate with five numbered dimensions" font-family="Archivo,Helvetica,Arial,sans-serif" font-size="16" fill="#17181C">
+<g fill="#fff" stroke="#17181C" stroke-width="2"><rect x="120" y="90" width="320" height="240"/><circle cx="280" cy="210" r="49"/><circle cx="160" cy="130" r="11"/><path d="M143 130h34M160 113v34" stroke-width="1"/><circle cx="160" cy="290" r="11"/><path d="M143 290h34M160 273v34" stroke-width="1"/><circle cx="400" cy="130" r="11"/><path d="M383 130h34M400 113v34" stroke-width="1"/><circle cx="400" cy="290" r="11"/><path d="M383 290h34M400 273v34" stroke-width="1"/></g>
+<path d="M205 210h150M280 135v150" stroke="#17181C" stroke-dasharray="14 5 3 5"/>
+<g stroke="#17181C" fill="none"><path d="M120 340v44M440 340v44M120 374h320M450 90h44M450 330h44M484 90v240"/></g>
+<path d="M120 374l11-4v8zM440 374l-11-4v8zM484 90l-4 11h8zM484 330l-4-11h8z"/>
+<text x="280" y="398" text-anchor="middle">260.00</text><text x="508" y="210" text-anchor="middle" transform="rotate(-90 508 210)">195.00</text>
+<path d="M190 412L215 374" stroke="#FF4D00" stroke-width="2"/><circle cx="190" cy="412" r="17" fill="#FF4D00"/><text x="190" y="418" text-anchor="middle" font-weight="600" font-size="17">1</text><path d="M524 130L484 150" stroke="#FF4D00" stroke-width="2"/><circle cx="524" cy="130" r="17" fill="#FF4D00"/><text x="524" y="136" text-anchor="middle" font-weight="600" font-size="17">2</text><path d="M330 46L302 166" stroke="#FF4D00" stroke-width="2"/><circle cx="330" cy="46" r="17" fill="#FF4D00"/><text x="330" y="52" text-anchor="middle" font-weight="600" font-size="17">3</text><path d="M60 60L151 122" stroke="#FF4D00" stroke-width="2"/><circle cx="60" cy="60" r="17" fill="#FF4D00"/><text x="60" y="66" text-anchor="middle" font-weight="600" font-size="17">4</text><path d="M60 210L120 210" stroke="#FF4D00" stroke-width="2"/><circle cx="60" cy="210" r="17" fill="#FF4D00"/><text x="60" y="216" text-anchor="middle" font-weight="600" font-size="17">5</text>
+<text x="354" y="52">Ø80 H7</text><text x="84" y="50">4 × Ø18</text></svg></div><div class="rep"><h3>Inspection report</h3><table><thead><tr><th>No.</th><th>Dimension</th><th>Tolerance</th></tr></thead><tbody><tr><td><i>1</i></td><td>Length 260.00</td><td>± 0.10</td></tr><tr><td><i>2</i></td><td>Width 195.00</td><td>± 0.10</td></tr><tr><td><i>3</i></td><td>Bore Ø80 H7</td><td>+0.030 / 0</td></tr><tr><td><i>4</i></td><td>Holes 4 × Ø18</td><td>+0.20 / 0</td></tr><tr><td><i>5</i></td><td>Edge squareness</td><td>0.05</td></tr></tbody></table></div></div>
+  <p class="note">Illustration of a ballooned drawing and its report.</p>
+</section>
+
+<section class="end"><div class="wrap"><h2>See it with your own drawing and schedule</h2><div><p>Send us one drawing and this week’s production plan. We’ll show you Taqtona running on them in 15 minutes.</p><div class="acts"><a class="btn" href="https://wa.me/916366273659?text=Hi%20Taqtona%2C%20I%20want%20a%2015-min%20demo%20for%20our%20shop%20floor." target="_blank" rel="noopener">Book a 15-minute demo</a><a class="link" href="/contact">Contact us</a></div></div></div></section>
+</main>
+<footer><div class="wrap">
+  <img src="/assets/taqtona-primary-dark.svg" alt="Taqtona">
+  <a href="/contact">Contact</a>
+  <a href="mailto:info@apratimautomations.com">info@apratimautomations.com</a>
+  <a href="tel:+916366273659">+91 63662 73659</a>
+  <span class="r">© 2026 Taqtona. An Apratim product.</span>
+</div></footer>
+<script>
+(function () {
+  // Videos play only while on screen; a visitor's own pause is respected.
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches, auto = new WeakSet(), held = new WeakSet();
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      var v = e.target;
+      if (e.isIntersecting) { if (!still && !held.has(v)) v.play().catch(function () {}); }
+      else if (!v.paused) { auto.add(v); v.pause(); }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('video[data-play]').forEach(function (v) {
+    v.muted = true;
+    v.addEventListener('pause', function () { if (auto.has(v)) auto.delete(v); else held.add(v); });
+    v.addEventListener('play', function () { held.delete(v); });
+    io.observe(v);
+  });
+  // No player bar on the hero demo: click it to pause or play
+  var hero = document.querySelector('.hero video');
+  hero.addEventListener('click', function () { hero.paused ? hero.play() : hero.pause(); });
+  // Before/after slider, both clips kept in step
+  var box = document.querySelector('.ba'), a = box.querySelector('.after'), b = box.querySelector('.before');
+  box.querySelector('input').addEventListener('input', function () { box.style.setProperty('--pos', this.value + '%'); });
+  setInterval(function () { if (!a.paused && Math.abs(a.currentTime - b.currentTime) > 0.2) b.currentTime = a.currentTime; }, 500);
+  // Assistant questions
+  var tabs = [].slice.call(document.querySelectorAll('[role=tab]')), panel = document.getElementById('answer'), img = panel.querySelector('img');
+  function pick(t) {
+    tabs.forEach(function (x) { x.setAttribute('aria-selected', x === t); x.tabIndex = x === t ? 0 : -1; });
+    panel.setAttribute('aria-labelledby', t.id); img.height = t.dataset.h; img.src = t.dataset.img; img.alt = t.dataset.alt;
   }
-  componentWillUnmount() { clearInterval(this._indTimer); }
-  renderVals() {
-    const names = ["Manufacturing", "Aerospace", "Defence", "Industrial", "Automotive"];
-    const industries = names.map((name, i) => ({
-      name,
-      fs: i === 0 ? "clamp(28px, 3.4vw, 40px)" : "clamp(22px, 2.8vw, 30px)",
-      fw: i === 0 ? 600 : 500,
-      color: i === this.state.activeInd ? "#FF4D00" : (i === 0 ? "#0D0D0F" : "#3A3A3D")
-    }));
-    return {
-      heroHeadline: this.props.heroHeadline ?? "AI for manufacturing, made simple",
-      industries,
-      navClass: this.state.menuOpen ? "is-open" : "",
-      burgerClass: this.state.menuOpen ? "is-open" : "",
-      menuLabel: this.state.menuOpen ? "Close menu" : "Open menu",
-      menuExpanded: this.state.menuOpen ? "true" : "false",
-      toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
-      closeMenu: () => this.setState({ menuOpen: false })
-    };
-  }
-}
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { pick(t); });
+    t.addEventListener('keydown', function (e) {
+      var d = e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0;
+      if (d) { e.preventDefault(); var n = tabs[(i + d + tabs.length) % tabs.length]; n.focus(); pick(n); }
+    });
+  });
+})();
 </script>
 </body>
 </html>

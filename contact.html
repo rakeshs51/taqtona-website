@@ -3,182 +3,43 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Contact — Taqtona</title>
+<title>Contact Taqtona</title>
+<meta name="description" content="Book a 15-minute demo of Taqtona, the ERP for machine shops, or message the team in Bengaluru.">
+<meta property="og:title" content="Contact Taqtona">
+<meta property="og:description" content="Book a 15-minute demo of Taqtona, the ERP for machine shops, or message the team in Bengaluru.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<script src="./support.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..700&display=swap">
+<link rel="stylesheet" href="/site.css">
 </head>
 <body>
-<x-dc>
-<helmet>
-<title>Contact — Taqtona</title>
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
-<style>
-  body { margin: 0; background: #FFFFFF; color: #0D0D0F; -webkit-font-smoothing: antialiased; }
-  * { box-sizing: border-box; }
-  a { color: #0D0D0F; text-decoration: none; }
-  a:hover { color: #FF4D00; }
-  input, textarea { outline: none; }
-  @keyframes tq-pulse {
-    0% { box-shadow: 0 0 0 0 rgba(255,77,0,0.55); }
-    70% { box-shadow: 0 0 0 12px rgba(255,77,0,0); }
-    100% { box-shadow: 0 0 0 0 rgba(255,77,0,0); }
-  }
-  .tq-header { position: sticky; top: 0; z-index: 50; background: #FFFFFF; border-bottom: 1px solid #ECECEC; }
-  .tq-header-inner { max-width: 1240px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 44px); min-height: 74px; display: flex; align-items: center; justify-content: space-between; gap: 16px; position: relative; }
-  .tq-logo { display: flex; align-items: center; padding: 14px 0; flex-shrink: 0; }
-  .tq-logo img { height: 34px; width: auto; display: block; }
-  .tq-nav { display: flex; align-items: center; gap: clamp(16px, 3vw, 34px); font-size: 14.5px; }
-  .tq-nav a { color: #3A3A3D; }
-  .tq-nav a.is-active { color: #0D0D0F; font-weight: 500; }
-  .tq-demo { display: inline-flex; align-items: center; justify-content: center; height: 40px; padding: 0 20px; background: #FF4D00; color: #FFFFFF !important; font-size: 14px; font-weight: 500; }
-  .tq-demo:hover { background: #0D0D0F; color: #FFFFFF !important; }
-  .tq-btn { display: inline-flex; align-items: center; justify-content: center; height: 52px; padding: 0 28px; font-size: 15px; font-weight: 500; }
-  .tq-btn-primary { background: #FF4D00; color: #FFFFFF !important; }
-  .tq-btn-primary:hover { background: #0D0D0F; color: #FFFFFF !important; }
-  .tq-btn-ghost { border: 1px solid #C6C6C8; color: #0D0D0F; }
-  .tq-btn-ghost:hover { border-color: #0D0D0F; color: #0D0D0F; }
-  .tq-contact-link { color: #0D0D0F; }
-  .tq-sticky { display: none; }
-  @media (max-width: 860px) {
-    .tq-page { padding-bottom: 88px; }
-    .tq-sticky { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 42; gap: 10px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: #FFFFFF; border-top: 1px solid #ECECEC; }
-    .tq-sticky a { flex: 1; height: 48px; padding: 0 12px; font-size: 14.5px; }
-  }
-  .tq-burger { display: none; width: 44px; height: 44px; margin-right: -8px; border: 0; background: transparent; padding: 0; cursor: pointer; align-items: center; justify-content: center; }
-  .tq-burger span, .tq-burger span::before, .tq-burger span::after { display: block; width: 20px; height: 1.5px; background: #0D0D0F; position: relative; transition: transform 0.2s ease, opacity 0.2s ease, top 0.2s ease; }
-  .tq-burger span::before, .tq-burger span::after { content: ""; position: absolute; left: 0; }
-  .tq-burger span::before { top: -6px; }
-  .tq-burger span::after { top: 6px; }
-  .tq-burger.is-open span { background: transparent; }
-  .tq-burger.is-open span::before { top: 0; transform: rotate(45deg); }
-  .tq-burger.is-open span::after { top: 0; transform: rotate(-45deg); }
-  .tq-scrim { display: none; }
-  @media (max-width: 860px) {
-    .tq-burger { display: inline-flex; }
-    .tq-nav { display: none; position: absolute; top: 100%; left: 0; right: 0; z-index: 51; flex-direction: column; align-items: stretch; gap: 0; padding: 12px clamp(20px, 4vw, 44px) 24px; background: #FFFFFF; border-bottom: 1px solid #ECECEC; box-shadow: 0 16px 32px rgba(13,13,15,0.08); }
-    .tq-nav.is-open { display: flex; }
-    .tq-nav a { display: flex; align-items: center; min-height: 48px; font-size: 16px; }
-    .tq-demo { height: 48px; margin-top: 8px; }
-    .tq-scrim.is-open { display: block; position: fixed; inset: 74px 0 0 0; background: rgba(13,13,15,0.38); z-index: 45; }
-  }
-  @media (max-width: 860px) {
-    .tq-footer-inner { flex-direction: column; align-items: flex-start !important; gap: 20px !important; }
-    .tq-footer-credits { align-items: flex-start !important; gap: 6px !important; }
-  }
-</style>
-</helmet>
-<div class="tq-page" style="font-family: Archivo, Helvetica, sans-serif; background: #FFFFFF; color: #0D0D0F; min-height: 100vh; display: flex; flex-direction: column;">
-
-  <header class="tq-header">
-    <div class="tq-header-inner">
-      <a href="/" class="tq-logo" onClick="{{ closeMenu }}"><img src="assets/taqtona-primary-dark.svg" alt="Taqtona" /></a>
-      <button type="button" class="tq-burger {{ burgerClass }}" onClick="{{ toggleMenu }}" aria-label="{{ menuLabel }}" aria-expanded="{{ menuExpanded }}">
-        <span></span>
-      </button>
-      <nav class="tq-nav {{ navClass }}">
-        <a href="/#products" onClick="{{ closeMenu }}">Products</a>
-        <a href="/#manufacturers" onClick="{{ closeMenu }}">Industries</a>
-        <a href="/contact" class="is-active" onClick="{{ closeMenu }}">Contact</a>
-        <a href="https://wa.me/916366273659?text=Hi%20Taqtona%2C%20I%20want%20a%2015-min%20demo%20for%20our%20shop%20floor." target="_blank" class="tq-demo" onClick="{{ closeMenu }}">Book a demo</a>
-      </nav>
-    </div>
-  </header>
-  <div class="tq-scrim {{ navClass }}" onClick="{{ closeMenu }}"></div>
-
-  <section style="max-width: 1240px; width: 100%; margin: 0 auto; padding: clamp(56px, 8vw, 100px) clamp(20px, 4vw, 44px) clamp(72px, 9vw, 110px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: clamp(40px, 6vw, 88px); flex: 1;">
-
-    <div style="display: flex; flex-direction: column; gap: 24px;">
-      <div style="display: inline-flex; align-items: center; gap: 12px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #3A3A3D;">
-        <span style="width: 9px; height: 9px; border-radius: 50%; background: #FF4D00; display: block; animation: tq-pulse 2s ease-out infinite;"></span>
-        <span>Contact</span>
-      </div>
-      <h1 style="margin: 0; font-size: clamp(38px, 5.5vw, 64px); line-height: 1.04; letter-spacing: -0.03em; font-weight: 600; text-wrap: balance;">Let's put AI on <span style="color: #FF4D00;">your</span> shop floor.</h1>
-      <p style="margin: 0; max-width: 460px; font-size: 17px; line-height: 1.55; color: #3A3A3D; text-wrap: pretty;">Tell us about your plant — we usually reply within the hour on working days, and a demo takes 15 minutes.</p>
-      <div style="display: flex; flex-direction: column; gap: 12px; padding-top: 8px; font-size: 15px; color: #3A3A3D;">
-        <span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; letter-spacing: 0.1em; text-transform: uppercase; color: #A6A6A9; margin-right: 12px;">Email</span><a class="tq-contact-link" href="mailto:info@apratimautomations.com">info@apratimautomations.com</a></span>
-        <span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; letter-spacing: 0.1em; text-transform: uppercase; color: #A6A6A9; margin-right: 12px;">Phone</span><a class="tq-contact-link" href="tel:+916366273659">+91 63662 73659</a></span>
-        <span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; letter-spacing: 0.1em; text-transform: uppercase; color: #A6A6A9; margin-right: 12px;">WhatsApp</span><a class="tq-contact-link" href="https://wa.me/916366273659?text=Hi%20Taqtona%2C%20I%20want%20a%2015-min%20demo%20for%20our%20shop%20floor." target="_blank">Message us now</a></span>
-        <span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; letter-spacing: 0.1em; text-transform: uppercase; color: #A6A6A9; margin-right: 12px;">Office</span> Bengaluru, India</span>
-      </div>
-    </div>
-
-    <form onSubmit="{{ submit }}" style="border: 1px solid #E7E7E9; padding: clamp(24px, 4vw, 40px); display: flex; flex-direction: column; gap: 22px; background: #FAFAFB; align-self: start;">
-      <label style="display: flex; flex-direction: column; gap: 8px;">
-        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; letter-spacing: 0.12em; text-transform: uppercase; color: #3A3A3D;">Name</span>
-        <input value="{{ name }}" onChange="{{ setName }}" placeholder="Your name" style="height: 48px; border: 1px solid #D9D9DB; background: #FFFFFF; padding: 0 16px; font-family: Archivo, Helvetica, sans-serif; font-size: 15px; color: #0D0D0F;" style-focus="border-color: #FF4D00;" />
-      </label>
-      <label style="display: flex; flex-direction: column; gap: 8px;">
-        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; letter-spacing: 0.12em; text-transform: uppercase; color: #3A3A3D;">Company</span>
-        <input value="{{ company }}" onChange="{{ setCompany }}" placeholder="Company name" style="height: 48px; border: 1px solid #D9D9DB; background: #FFFFFF; padding: 0 16px; font-family: Archivo, Helvetica, sans-serif; font-size: 15px; color: #0D0D0F;" style-focus="border-color: #FF4D00;" />
-      </label>
-      <label style="display: flex; flex-direction: column; gap: 8px;">
-        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; letter-spacing: 0.12em; text-transform: uppercase; color: #3A3A3D;">Phone</span>
-        <input value="{{ phone }}" onChange="{{ setPhone }}" placeholder="+91" style="height: 48px; border: 1px solid #D9D9DB; background: #FFFFFF; padding: 0 16px; font-family: Archivo, Helvetica, sans-serif; font-size: 15px; color: #0D0D0F;" style-focus="border-color: #FF4D00;" />
-      </label>
-      <label style="display: flex; flex-direction: column; gap: 8px;">
-        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; letter-spacing: 0.12em; text-transform: uppercase; color: #3A3A3D;">What are you looking for?</span>
-        <textarea value="{{ message }}" onChange="{{ setMessage }}" placeholder="e.g. Automated inspection reports for our quality team" rows="4" style="border: 1px solid #D9D9DB; background: #FFFFFF; padding: 14px 16px; font-family: Archivo, Helvetica, sans-serif; font-size: 15px; color: #0D0D0F; resize: vertical;" style-focus="border-color: #FF4D00;"></textarea>
-      </label>
-      <button type="submit" style="height: 54px; border: none; background: #FF4D00; color: #FFFFFF; font-family: Archivo, Helvetica, sans-serif; font-size: 15.5px; font-weight: 500; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px;" style-hover="background: #0D0D0F;">Request a demo on WhatsApp →</button>
-    </form>
-
-  </section>
-
-  <footer style="border-top: 1px solid #ECECEC;">
-    <div class="tq-footer-inner" style="max-width: 1240px; margin: 0 auto; padding: 36px clamp(20px, 4vw, 44px); display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;">
-      <img src="assets/taqtona-primary-dark.svg" alt="Taqtona" style="height: 20px; width: auto;" />
-      <div class="tq-footer-credits" style="display: flex; flex-direction: column; align-items: flex-end; gap: 4px;">
-        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #A6A6A9;">© 2026 Taqtona. All rights reserved.</span>
-        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 15px; color: #3A3A3D;">An Apratim Product.</span>
-      </div>
-    </div>
-  </footer>
-
-  <div class="tq-sticky">
-    <a href="tel:+916366273659" class="tq-btn tq-btn-ghost">Call</a>
-    <a href="https://wa.me/916366273659?text=Hi%20Taqtona%2C%20I%20want%20a%2015-min%20demo%20for%20our%20shop%20floor." target="_blank" class="tq-btn tq-btn-primary">Book a demo</a>
-  </div>
-
-</div>
-</x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;whatsappNumber&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;916366273659&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
-class Component extends DCLogic {
-  state = { name: "", company: "", phone: "", message: "", menuOpen: false };
-  renderVals() {
-    const whatsappNumber = this.props.whatsappNumber ?? "916366273659";
-    return {
-      name: this.state.name,
-      company: this.state.company,
-      phone: this.state.phone,
-      message: this.state.message,
-      setName: (e) => this.setState({ name: e.target.value }),
-      setCompany: (e) => this.setState({ company: e.target.value }),
-      setPhone: (e) => this.setState({ phone: e.target.value }),
-      setMessage: (e) => this.setState({ message: e.target.value }),
-      navClass: this.state.menuOpen ? "is-open" : "",
-      burgerClass: this.state.menuOpen ? "is-open" : "",
-      menuLabel: this.state.menuOpen ? "Close menu" : "Open menu",
-      menuExpanded: this.state.menuOpen ? "true" : "false",
-      toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
-      closeMenu: () => this.setState({ menuOpen: false }),
-      submit: (e) => {
-        e.preventDefault();
-        const { name, company, phone, message } = this.state;
-        const text = `Hi Taqtona! I'm ${name || "—"}${company ? " from " + company : ""}${phone ? ". Phone: " + phone : ""}.\n${message || "I'd like a 15-min demo for our shop floor."}`;
-        window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(text)}`, "_blank");
-      }
-    };
-  }
-}
+<header class="top"><div class="wrap">
+  <a class="logo" href="/"><img src="/assets/taqtona-primary-dark.svg" alt="Taqtona home"></a>
+  <nav aria-label="Main"><a href="/#erp">ERP</a><a href="/#cctv">CCTV</a><a href="/#drawings">Drawings</a><a href="/contact" aria-current="page">Contact</a></nav>
+  <a class="btn" href="https://wa.me/916366273659?text=Hi%20Taqtona%2C%20I%20want%20a%2015-min%20demo%20for%20our%20shop%20floor." target="_blank" rel="noopener">Book a demo</a>
+</div></header>
+<main class="wrap contact">
+  <div><h1>Book a <span class="nb">15-minute</span> demo</h1><p class="lede">Tell us about your plant and what you want to fix first. We usually reply within the hour on working days.</p>
+  <dl><dt>WhatsApp</dt><dd><a href="https://wa.me/916366273659?text=Hi%20Taqtona%2C%20I%20want%20a%2015-min%20demo%20for%20our%20shop%20floor." target="_blank" rel="noopener">Message us</a></dd><dt>Phone</dt><dd><a href="tel:+916366273659">+91 63662 73659</a></dd><dt>Email</dt><dd><a href="mailto:info@apratimautomations.com">info@apratimautomations.com</a></dd><dt>Office</dt><dd>Bengaluru, India</dd></dl></div>
+  <form id="f"><label>Name<input name="name" autocomplete="name" required></label><label>Company<input name="company" autocomplete="organization"></label><label>Phone<input name="phone" type="tel" autocomplete="tel"></label><label>What do you need help with?<textarea name="message" rows="4" placeholder="For example: inspection reports for our quality team"></textarea></label><button class="btn">Send on WhatsApp</button></form>
+</main>
+<footer><div class="wrap">
+  <img src="/assets/taqtona-primary-dark.svg" alt="Taqtona">
+  <a href="/contact">Contact</a>
+  <a href="mailto:info@apratimautomations.com">info@apratimautomations.com</a>
+  <a href="tel:+916366273659">+91 63662 73659</a>
+  <span class="r">© 2026 Taqtona. An Apratim product.</span>
+</div></footer>
+<script>
+document.getElementById('f').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var d = new FormData(this), g = function (k) { return (d.get(k) || '').trim(); };
+  var t = "Hi Taqtona! I'm " + g('name') + (g('company') ? ' from ' + g('company') : '') + (g('phone') ? '. Phone: ' + g('phone') : '') + '.\n' + (g('message') || "I'd like a 15-min demo for our shop floor.");
+  window.open('https://wa.me/916366273659?text=' + encodeURIComponent(t), '_blank', 'noopener');
+});
 </script>
 </body>
 </html>
