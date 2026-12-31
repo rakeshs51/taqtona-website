@@ -150,6 +150,9 @@
   .tq-erp article { border: 1px solid var(--line); background: #fff; padding: 26px; }
   .tq-erp h3 { margin: 0 0 10px; font-size: 20px; }
   .tq-erp p { margin: 0; font-size: 15px; line-height: 1.55; color: #3A3A3D; }
+  .tq-agent { margin: 0 0 20px; border: 1px solid var(--line); background: #0B0D17; }
+  .tq-agent video { display: block; width: 100%; aspect-ratio: 16/9; }
+  .tq-agent-lede { margin: -16px 0 28px; max-width: 620px; font-size: 17px; line-height: 1.55; color: #3A3A3D; text-wrap: pretty; }
   .tq-demo-video { margin-top: clamp(48px,6vw,72px); }
   .tq-demo-video h3 { margin: 0 0 8px; font-size: clamp(24px,3vw,32px); font-weight: 500; letter-spacing: -0.02em; }
   .tq-demo-video p { margin: 0 0 24px; color: #3A3A3D; line-height: 1.55; }
@@ -326,6 +329,8 @@
 
   <section id="ai-erp" style="max-width: 1240px; margin: 0 auto; padding: clamp(72px,9vw,120px) clamp(20px,4vw,44px) 0;">
     <h2 style="margin: 0 0 32px; font-size: clamp(30px,4.2vw,46px); line-height: 1.08; letter-spacing: -0.025em; font-weight: 600;">AI inside your ERP</h2>
+    <p class="tq-agent-lede">Ask what is overdue, what is left to dispatch or what happens next. The Taqtona assistant answers in plain English, from your live records.</p>
+    <figure class="tq-agent"><video src="assets/video/erp-assistant.mp4" poster="assets/video/erp-assistant.jpg" muted loop playsinline controls preload="none" aria-label="Demo of the Taqtona AI assistant answering questions inside the ERP"></video></figure>
     <div class="tq-erp"><article><h3>Generative dashboards</h3><p>Describe the view you need and the dashboard is built from your live ERP data.</p></article><article><h3>Reports, written for you</h3><p>Production, inspection and order reports drawn up from the records your team already keeps.</p></article><article><h3>One record underneath</h3><p>Customer POs, drawings, raw materials, routings and work orders in one place, so the AI reads the same facts you do.</p></article></div>
   </section>
 
@@ -485,6 +490,15 @@ document.addEventListener('input', function (e) {
   if (box) box.style.setProperty('--pos', e.target.value + '%');
 });
 setInterval(function () {
+  // ERP demo: start once it scrolls into view, then leave pause/play to the visitor
+  var d = document.querySelector('.tq-agent video');
+  if (d && !d.dataset.started) {
+    var r = d.getBoundingClientRect();
+    if (r.top < innerHeight * 0.85 && r.bottom > 0) {
+      d.muted = d.loop = d.controls = d.playsInline = true; // template drops bare attributes
+      d.play().then(function () { d.dataset.started = '1'; }).catch(function () {});
+    }
+  }
   document.querySelectorAll('.tq-clips video').forEach(function (v) { v.muted = true; if (v.paused) v.play().catch(function () {}); });
   var a = document.querySelector('.tq-ba .tq-after'), b = document.querySelector('.tq-ba .tq-before');
   if (!a || !b) return;
