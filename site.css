@@ -30,8 +30,8 @@ p{text-wrap:pretty}
 .hero .copy .what{margin-bottom:14px;font-size:clamp(23px,2.3vw,31px);line-height:1.18;font-weight:650;letter-spacing:-.015em}
 .hero .copy p{font-size:clamp(18px,1.6vw,21px);line-height:1.48}
 .acts{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:26px}
-.hero video{border-radius:20px;border:1px solid var(--line);width:100%;aspect-ratio:16/9;background:#F7F8FC}
-.hero figcaption,.note{margin-top:12px;font-size:15px;color:var(--grey)}
+.hero video{object-fit:cover;border-radius:20px;border:1px solid var(--line);width:100%;aspect-ratio:16/9;background:#F7F8FC}
+.note{margin-top:12px;font-size:15px;color:var(--grey)}
 
 .trust{padding:clamp(48px,6vw,80px) 0;display:grid;gap:44px}
 .trust p{font-size:17px;color:var(--grey);margin-bottom:22px}
@@ -124,5 +124,6 @@ form .btn{justify-content:center}
  .shots,.clips{grid-template-columns:1fr}.sees{grid-template-columns:1fr 1fr}
  .lens .rep{border-left:0;border-top:2px solid var(--ink)}
 }
+@media(max-width:600px){.shots img{aspect-ratio:4/3;object-fit:cover;object-position:left top}.logos li:last-child:nth-child(3n+1){grid-column:2}footer a,.contact dd a,.link{display:inline-block;padding:8px 0}footer .wrap{gap:8px 28px}.hero video{aspect-ratio:1;border-radius:14px}.ba{border-radius:12px}}
 @media(max-width:520px){.sees{grid-template-columns:1fr}.logos{gap:22px}.logos img{height:48px}footer .r{margin-left:0}.top .logo img{height:27px}.top .btn{padding:0 16px}th,td{font-size:15px;padding-right:6px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

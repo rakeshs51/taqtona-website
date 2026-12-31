@@ -29,7 +29,7 @@
     <div><p class="what">The ERP that runs your machine shop, with AI built in.</p><p>Ask it about any order. Let it count from your CCTV. Give it a drawing and get the inspection report.</p>
     <div class="acts"><a class="btn" href="https://wa.me/916366273659?text=Hi%20Taqtona%2C%20I%20want%20a%2015-min%20demo%20for%20our%20shop%20floor." target="_blank" rel="noopener">Book a 15-minute demo</a><a class="link" href="#parts">See what it does</a></div></div>
   </div>
-  <figure><video src="/assets/video/erp-assistant.mp4" poster="/assets/video/erp-assistant.jpg" muted loop playsinline controls preload="none" data-play aria-label="Taqtona ERP and its AI assistant in use"></video><figcaption>Taqtona ERP with its AI assistant, shown with sample data.</figcaption></figure>
+  <video poster="/assets/video/erp-assistant.jpg" muted loop playsinline preload="none" data-play aria-label="Taqtona ERP and its AI assistant in use. Click to pause or play."><source src="/assets/video/erp-assistant-mobile.mp4" type="video/mp4" media="(max-width: 600px)"><source src="/assets/video/erp-assistant.mp4" type="video/mp4"></video>
 </div></section>
 
 <section class="wrap trust">
@@ -105,6 +105,9 @@
     v.addEventListener('play', function () { held.delete(v); });
     io.observe(v);
   });
+  // No player bar on the hero demo: click it to pause or play
+  var hero = document.querySelector('.hero video');
+  hero.addEventListener('click', function () { hero.paused ? hero.play() : hero.pause(); });
   // Before/after slider, both clips kept in step
   var box = document.querySelector('.ba'), a = box.querySelector('.after'), b = box.querySelector('.before');
   box.querySelector('input').addEventListener('input', function () { box.style.setProperty('--pos', this.value + '%'); });
